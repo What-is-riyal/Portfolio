@@ -100,6 +100,9 @@
   });
   if (previous) previous.addEventListener('click', function () { showSpread(spreadIndex - 1); });
   if (next) next.addEventListener('click', function () { showSpread(spreadIndex + 1); });
+  viewer.querySelectorAll('[data-mag-curl]').forEach(function (curl) {
+    curl.addEventListener('click', function () { showSpread(spreadIndex + 1); });
+  });
   showSpread(0);
 
   document.addEventListener('keydown', function (event) {

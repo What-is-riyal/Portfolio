@@ -958,6 +958,171 @@
   grid-area: auto;
 }
 
+/* Table objects carry no visible labels; each button keeps its aria-label */
+.obj__label {
+  display: none !important;
+}
+
+/* Turn-the-page curl on the notebook's right-hand pages */
+.mag__curl {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background:
+    linear-gradient(to top left, var(--about-paper-white) 0 49%, transparent 50%),
+    linear-gradient(to top left, #c9bc9f 50%, #efe6d2 72%, #ddd2ba 100%);
+  filter: drop-shadow(-3px -3px 4px rgba(60, 52, 36, .18));
+  transition: width .25s ease, height .25s ease;
+  animation: curl-nudge 2.6s ease-in-out 1.2s 2;
+}
+
+.mag__curl:hover,
+.mag__curl:focus-visible {
+  width: 92px;
+  height: 92px;
+}
+
+.mag__curl:focus-visible {
+  outline: 2px solid var(--about-cobalt);
+  outline-offset: 3px;
+}
+
+@keyframes curl-nudge {
+  0%, 100% { width: 64px; height: 64px; }
+  45% { width: 84px; height: 84px; }
+}
+
+/* Portraits as an open drawing book */
+.sketchbook {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 56px 40px 40px;
+  background: #fbf8f0;
+  box-shadow: 0 16px 34px rgba(60, 52, 36, .2);
+}
+
+.sketchbook::before {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  bottom: 18px;
+  left: 50%;
+  width: 22px;
+  content: "";
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 50% 50%, transparent 0 4px, #3a3f4a 4.5px 6px, transparent 6.5px) 0 0 / 22px 26px repeat-y;
+}
+
+.sketchbook__page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px 44px 46px;
+  background:
+    linear-gradient(90deg, rgba(60, 52, 36, .07), transparent 9%),
+    #fbf8f0;
+}
+
+.sketchbook__page:first-child {
+  background:
+    linear-gradient(270deg, rgba(60, 52, 36, .08), transparent 9%),
+    #fbf8f0;
+}
+
+.sketchbook__title {
+  align-self: flex-start;
+  margin: 0;
+  color: var(--about-navy);
+  font: 600 34px/1 "Caveat", cursive;
+}
+
+.sketchbook figure {
+  position: relative;
+  width: 100%;
+  margin: 0;
+}
+
+.sketchbook__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  width: 100%;
+}
+
+.sketchbook__wide {
+  width: 82% !important;
+}
+
+.sketchbook__square {
+  width: 74% !important;
+}
+
+.sketchbook figure::before {
+  position: absolute;
+  z-index: 1;
+  top: -9px;
+  left: 50%;
+  width: 70px;
+  height: 20px;
+  content: "";
+  background: rgba(240, 180, 41, .55);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.sketchbook figure.tilt-r::before {
+  background: rgba(139, 133, 201, .5);
+  transform: translateX(-50%) rotate(4deg);
+}
+
+.sketchbook img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 4px 10px rgba(60, 52, 36, .16);
+}
+
+.sketchbook a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.sketchbook .tilt-l { transform: rotate(-1.2deg); }
+.sketchbook .tilt-r { transform: rotate(1.1deg); }
+
+@media (max-width: 760px) {
+  .sketchbook {
+    grid-template-columns: 1fr;
+    margin: 56px 12px 16px;
+  }
+
+  .sketchbook::before {
+    display: none;
+  }
+
+  .sketchbook__page {
+    gap: 20px;
+    padding: 28px 22px 30px;
+  }
+
+  .sketchbook__page + .sketchbook__page {
+    padding-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mag__curl {
+    animation: none;
+  }
+}
+
 /* Shared chrome on this page: paper nav scrim, hidden behind open stories, readable footer */
 .page-table .site-nav {
   --nav-scrim-rgb: 237, 230, 214;

@@ -455,8 +455,8 @@
 .obj--bowl {
   --w: clamp(210px, 21vw, 300px);
   --tilt: 2deg;
-  top: 78%;
-  left: 29%;
+  top: 76%;
+  left: 17%;
 }
 
 .obj--cat {
@@ -1126,6 +1126,20 @@
 /* Shared chrome on this page: paper nav scrim, hidden behind open stories, readable footer */
 .page-table .site-nav {
   --nav-scrim-rgb: 237, 230, 214;
+}
+
+/* On wider screens the links sit over the cobalt shape; a paper backing keeps them readable */
+@media (min-width: 768px) {
+  .page-table .site-nav__links {
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: rgba(247, 243, 234, .94);
+    box-shadow: 0 4px 14px rgba(38, 48, 63, .14);
+  }
+}
+
+.page-table .site-nav__links a {
+  color: var(--about-navy);
 }
 
 .is-viewer-open .site-nav {

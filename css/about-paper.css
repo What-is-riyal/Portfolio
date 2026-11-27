@@ -1152,6 +1152,27 @@
   box-shadow: none;
 }
 
+@media (max-width: 760px) {
+  .table__drag-hint {
+    display: none;
+  }
+}
+
+/* Draggable objects (desktop only; the phone layout is a scrolling grid) */
+@media (min-width: 761px) {
+  .obj {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .obj.is-dragging {
+    cursor: grabbing;
+    transition: opacity .45s ease, filter .2s ease;
+    transform: translate(-50%, -50%) rotate(0deg) scale(1.04);
+    filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .35));
+  }
+}
+
 /* Shared chrome on this page: paper nav scrim, hidden behind open stories, readable footer */
 .page-table .site-nav {
   --nav-scrim-rgb: 237, 230, 214;

@@ -92,8 +92,63 @@
     }
   }
 
+  // Desktop: objects can be dragged around the table. A press that moves
+  // less than a few pixels is still a click and opens the story.
+  var canDrag = window.matchMedia('(min-width: 761px)');
+  var topLayer = 20;
+
   objects.forEach(function (object) {
-    object.addEventListener('click', function () { openStory(object); });
+    var drag = null;
+
+    object.addEventListener('pointerdown', function (event) {
+      if (!canDrag.matches || event.button !== 0) return;
+      var styles = window.getComputedStyle(object);
+      drag = {
+        x: event.clientX,
+        y: event.clientY,
+        left: parseFloat(styles.left),
+        top: parseFloat(styles.top),
+        moved: false
+      };
+      topLayer += 1;
+      object.style.zIndex = String(topLayer);
+    });
+
+    object.addEventListener('pointermove', function (event) {
+      if (!drag) return;
+      var dx = event.clientX - drag.x;
+      var dy = event.clientY - drag.y;
+      if (!drag.moved) {
+        if (Math.abs(dx) + Math.abs(dy) < 6) return;
+        drag.moved = true;
+        object.classList.add('is-dragging');
+        object.setPointerCapture(event.pointerId);
+      }
+      var bounds = surface.getBoundingClientRect();
+      var left = Math.min(bounds.width, Math.max(0, drag.left + dx));
+      var top = Math.min(bounds.height, Math.max(0, drag.top + dy));
+      object.style.left = (left / bounds.width * 100) + '%';
+      object.style.top = (top / bounds.height * 100) + '%';
+    });
+
+    function endDrag() {
+      if (!drag) return;
+      if (drag.moved) {
+        object.classList.remove('is-dragging');
+        object.dataset.justDragged = 'true';
+      }
+      drag = null;
+    }
+    object.addEventListener('pointerup', endDrag);
+    object.addEventListener('pointercancel', endDrag);
+
+    object.addEventListener('click', function () {
+      if (object.dataset.justDragged) {
+        delete object.dataset.justDragged;
+        return;
+      }
+      openStory(object);
+    });
   });
   closers.forEach(function (closer) {
     closer.addEventListener('click', closeStory);

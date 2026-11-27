@@ -65,6 +65,9 @@
     viewer.classList.add('is-open');
     viewer.setAttribute('aria-hidden', 'false');
     document.body.classList.add('is-viewer-open');
+    // Background canvases size themselves on resize; the dialog only has its
+    // real size once a story is showing.
+    window.dispatchEvent(new Event('resize'));
     window.setTimeout(function () {
       var close = viewer.querySelector('.viewer__close');
       if (close) close.focus({ preventScroll: true });

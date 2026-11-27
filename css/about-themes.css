@@ -1,0 +1,253 @@
+/* About — two site-matched themes for the collage table.
+   theme-light: Home's white ground and violet accent.
+   theme-dark:  Play's near-black ground, violet glow and dot field.
+   Both share the same light story panels. */
+
+/* ---------- Shared: site palette for objects and story panels ---------- */
+
+.theme-light,
+.theme-dark {
+  --about-paper: #f4f2ff;
+  --about-paper-deep: #e9e6ff;
+  --about-paper-white: #ffffff;
+  --about-navy: #1b1a2e;
+  --about-cobalt: #5145cd;
+  --about-periwinkle: #9d91ff;
+  --about-mustard: #d9d4ff;
+  --about-muted: #6b6e68;
+}
+
+.theme-light .grain,
+.theme-dark .grain {
+  display: none;
+}
+
+.theme-light .table::before,
+.theme-light .table::after,
+.theme-dark .table::before,
+.theme-dark .table::after {
+  display: none;
+}
+
+.theme-light .table .dot-field,
+.theme-dark .table .dot-field {
+  z-index: -3;
+}
+
+/* The nav goes back to the site's plain style */
+.theme-light .site-nav__links,
+.theme-dark .site-nav__links {
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.theme-light .site-nav__links a.is-active,
+.theme-dark .site-nav__links a.is-active {
+  text-decoration: none;
+}
+
+/* Torn shapes: keep the collage edge, soften the colour */
+.theme-light .table__torn::after,
+.theme-dark .table__torn::after {
+  opacity: .5;
+}
+
+/* Story panels */
+.theme-light .viewer__close,
+.theme-dark .viewer__close {
+  color: #fff;
+  background: var(--about-cobalt);
+}
+
+.theme-light .mag__controls .mag__next,
+.theme-dark .mag__controls .mag__next {
+  color: #fff;
+  background: var(--about-cobalt);
+  border-color: var(--about-cobalt);
+}
+
+.theme-light .mag__page--conclusion,
+.theme-dark .mag__page--conclusion {
+  background: #e9e6ff;
+}
+
+.theme-light .story--music .viewer__kicker,
+.theme-light .story--music figcaption,
+.theme-dark .story--music .viewer__kicker,
+.theme-dark .story--music figcaption {
+  color: var(--about-periwinkle);
+}
+
+.theme-light .sketchbook,
+.theme-light .sketchbook__page,
+.theme-dark .sketchbook,
+.theme-dark .sketchbook__page {
+  background-color: #fff;
+}
+
+/* ---------- Light: Home's white and violet ---------- */
+
+.page-table.theme-light,
+.page-table.theme-light > .page,
+.page-table.theme-light .site-content,
+.theme-light .table {
+  background: #fff;
+}
+
+.theme-light .table {
+  background:
+    radial-gradient(circle at 84% 14%, rgba(157, 145, 255, .2), transparent 32%),
+    radial-gradient(circle at 6% 92%, rgba(157, 145, 255, .14), transparent 30%),
+    #fff;
+}
+
+.theme-light .table__torn--cobalt {
+  background: #e3dfff;
+}
+
+.theme-light .table__torn--navy {
+  background: #ccc5ff;
+  opacity: .75;
+}
+
+.theme-light .table__torn--mustard {
+  background: #9d91ff;
+  opacity: .45;
+}
+
+.theme-light .table__heading h1 {
+  color: #0b0b0c;
+}
+
+.theme-light .table__lede {
+  color: rgba(11, 11, 12, .68);
+}
+
+.theme-light .site-nav {
+  --nav-scrim-rgb: 255, 255, 255;
+}
+
+.theme-light .site-nav__brand,
+.theme-light .site-nav__links a {
+  color: rgba(11, 11, 12, .65);
+}
+
+.theme-light .site-nav__brand {
+  color: #0b0b0c;
+}
+
+.theme-light .site-nav__links a.is-active,
+.theme-light .site-nav__links a:hover {
+  color: #5145cd;
+}
+
+.page-about.theme-light .site-footer {
+  background: #fff;
+}
+
+.page-about.theme-light .site-footer a {
+  color: #0b0b0c;
+}
+
+/* ---------- Dark: Play's starfield ---------- */
+
+.page-table.theme-dark,
+.page-table.theme-dark > .page,
+.page-table.theme-dark .site-content {
+  background: #0b0b0c;
+}
+
+.theme-dark .table {
+  background:
+    radial-gradient(circle at 82% 16%, rgba(124, 113, 255, .3), transparent 34%),
+    radial-gradient(circle at 8% 90%, rgba(124, 113, 255, .16), transparent 30%),
+    #0b0b0c;
+}
+
+.theme-dark .table .dot-field {
+  opacity: .7;
+}
+
+.theme-dark .table__torn--cobalt {
+  background: #2a2468;
+}
+
+.theme-dark .table__torn--navy {
+  background: #1d1a44;
+}
+
+.theme-dark .table__torn--mustard {
+  background: #9d91ff;
+  opacity: .35;
+}
+
+.theme-dark .table__kicker {
+  color: #9d91ff;
+}
+
+.theme-dark .table__heading h1 {
+  color: #fff;
+}
+
+.theme-dark .table__heading h1 em {
+  color: #9d91ff;
+}
+
+.theme-dark .table__lede {
+  color: rgba(255, 255, 255, .72);
+}
+
+.theme-dark .obj {
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .55));
+}
+
+.theme-dark .obj:hover,
+.theme-dark .obj:focus-visible {
+  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, .6)) drop-shadow(0 0 22px rgba(157, 145, 255, .25));
+}
+
+.theme-dark .site-nav {
+  --nav-scrim-rgb: 11, 11, 12;
+}
+
+.theme-dark .site-nav__brand {
+  color: #fff;
+}
+
+.theme-dark .site-nav__links a {
+  color: rgba(255, 255, 255, .65);
+}
+
+.theme-dark .site-nav__links a.is-active,
+.theme-dark .site-nav__links a:hover {
+  color: #fff;
+}
+
+.page-about.theme-dark .site-footer {
+  background: #0b0b0c;
+  border-top-color: rgba(255, 255, 255, .12);
+}
+
+.page-about.theme-dark .site-footer a {
+  color: #fff;
+}
+
+.page-about.theme-dark .site-footer__meta {
+  color: rgba(255, 255, 255, .5);
+}
+
+.theme-light .mag__curl,
+.theme-dark .mag__curl {
+  background:
+    linear-gradient(to top left, var(--about-paper-white) 0 49%, transparent 50%),
+    linear-gradient(to top left, #c9c2ff 50%, #f1efff 72%, #ddd8ff 100%);
+}
+
+.theme-light .story--cats,
+.theme-dark .story--cats {
+  background:
+    radial-gradient(circle at 88% 16%, rgba(157, 145, 255, .4) 0 70px, transparent 71px),
+    linear-gradient(90deg, rgba(157, 145, 255, .16) 0 38%, transparent 38%),
+    #fff;
+}

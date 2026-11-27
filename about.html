@@ -13,70 +13,245 @@
   </script>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <title>About Priyal Shrivastava</title>
-  <meta name="description" content="About Priyal Shrivastava: singer, former college-radio host, enthusiastic planner, and maker of small experiments.">
+  <title>About Priyal Shrivastava — Off the clock</title>
+  <meta name="description" content="About Priyal Shrivastava: HCI researcher, singer, former college-radio host, portrait painter, and cat fosterer.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=Caveat:wght@400;500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/grid.css?v=20260811a">
-  <link rel="stylesheet" href="css/shell.css?v=20260814scrim2">
-  <link rel="stylesheet" href="css/pages.css?v=20260812about5">
+  <link rel="stylesheet" href="css/shell.css?v=20260902footer1">
+  <link rel="stylesheet" href="css/pages.css?v=20260817about14">
+  <link rel="stylesheet" href="css/about-paper.css?v=20261127paper6">
 </head>
-<body class="page-about" data-shell-base="" data-shell-page="about">
+<body class="page-about page-table" data-shell-base="" data-shell-page="about">
   <div class="grain" aria-hidden="true"></div>
+
+  <!-- torn-paper displacement filters, shared by every torn shape on the page -->
+  <svg class="table-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="torn-1" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="4" seed="11" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="17" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="torn-2" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.017" numOctaves="4" seed="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="torn-3" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="4" seed="27" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="torn-4" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.019" numOctaves="4" seed="41" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
   <div class="page">
     <div id="site-nav"></div>
 
     <main id="main" class="site-content">
-      <section class="about-intro" data-about-hero data-field-host>
-        <canvas
-          class="dot-field"
-          data-human-field="48"
-          data-dot-color="157, 145, 255"
-          data-dot-color-muted="255, 255, 255"
-          data-line-color="157, 145, 255"
-          aria-hidden="true"></canvas>
-        <div class="about-intro__inner">
-          <div class="about-collage" aria-label="Photos from Priyal's life outside work">
-            <figure class="about-snapshot about-snapshot--radio">
-              <img src="assets/img/about/radio-hosting.jpg" alt="Priyal hosting a college radio show" width="900" height="503" loading="eager">
-            </figure>
-            <figure class="about-snapshot about-snapshot--singing">
-              <img src="assets/img/about/singing-on-stage.jpg" alt="Priyal singing with a band on stage" width="1200" height="674" loading="eager">
-            </figure>
-            <figure class="about-snapshot about-snapshot--organizing">
-              <img src="assets/img/about/organizing-concerts.jpg" alt="Priyal greeting the audience backstage at a university concert" width="1200" height="691">
-            </figure>
-            <figure class="about-snapshot about-snapshot--pottery">
-              <img src="assets/img/about/pottery-with-friends.jpg" alt="Priyal and friends holding hand-painted pottery" width="900" height="1350">
-            </figure>
-            <figure class="about-snapshot about-snapshot--cats">
-              <img src="assets/img/about/cats.jpg" alt="Priyal sitting with two black-and-white cats" width="800" height="788">
-            </figure>
-            <figure class="about-snapshot about-snapshot--fence">
-              <img src="assets/img/about/painting-the-fence.jpg" alt="Priyal and friends after painting the Carnegie Mellon Fence" width="1200" height="900">
-            </figure>
-            <figure class="about-snapshot about-snapshot--puzzle">
-              <img src="assets/img/about/puzzle.jpg" alt="A colorful jigsaw puzzle in progress on a table" width="675" height="1200">
-            </figure>
-          </div>
-          <div class="about-body">
-            <p class="page-kicker">About</p>
-            <h1 class="voice-opener">Hello!</h1>
-            <div class="about-stories">
-              <p>I am a classically trained Hindustani singer. At university, I had my own talk show on college radio and organized concerts, so I spent a lot of time both on stage and behind it.</p>
-              <p>I like making things with people. That has meant painting the Carnegie Mellon Fence, making small games and physical objects, and collecting more music recommendations than I can reasonably listen to.</p>
-              <p>I have also fostered six cats and would happily do it again.</p>
-              <p>I am an obsessive planner who can also sleep anywhere, anytime, anyhow. I look at every possible angle of a situation. Lawyer blood.</p>
-            </div>
-          </div>
+      <section class="table" data-table>
+        <div class="table__torn table__torn--cobalt" aria-hidden="true"></div>
+        <div class="table__torn table__torn--navy" aria-hidden="true"></div>
+        <div class="table__torn table__torn--mustard" aria-hidden="true"></div>
+
+        <header class="table__heading">
+          <p class="table__kicker">About me</p>
+          <h1>Off the <em>clock</em>.</h1>
+          <p class="table__lede">I&rsquo;m an HCI researcher at Carnegie Mellon. I study how people understand, trust, and make decisions with AI. Outside research, I sing Hindustani classical music, paint digital portraits, and foster cats. Pick up anything on the table to read more.</p>
+        </header>
+
+        <div class="table__surface" data-surface aria-label="A table of six paper objects, each opening a different part of Priyal's life">
+
+          <button class="obj obj--zine" type="button" data-open="research" data-obj="zine" aria-label="Open my research: what I study and how I got here">
+            <span class="obj__pin obj__pin--mustard" aria-hidden="true"></span>
+            <span class="obj__visual">
+              <img class="obj__image" src="assets/img/about/objects/zine.png" alt="" width="800" height="532">
+              <span class="obj__note" aria-hidden="true">
+                <span class="obj__note-left">
+                  <strong>What I study</strong>
+                  <span>How people understand, trust, and make decisions with AI.</span>
+                </span>
+                <span class="obj__note-right">
+                  <span>I came to it from user research in industry.</span>
+                  <i>— P</i>
+                </span>
+              </span>
+            </span>
+            <span class="obj__label"><strong>My research</strong><span>What I study and how I got here</span></span>
+          </button>
+
+          <button class="obj obj--badge" type="button" data-open="conference" data-obj="badge" aria-label="Open conferences and workshops">
+            <span class="obj__visual">
+              <img class="obj__image" src="assets/img/about/objects/badge.png" alt="" width="532" height="800">
+              <span class="obj__badge-copy" aria-hidden="true"><b>CHI</b><span>Barcelona</span><em>2026</em></span>
+            </span>
+            <span class="obj__label"><strong>Conferences</strong><span>CHI &amp; BASIS, 2026</span></span>
+          </button>
+
+          <button class="obj obj--sketchbook" type="button" data-open="portraits" data-obj="sketchbook" aria-label="Open digital portraits">
+            <span class="obj__visual"><img class="obj__image" src="assets/img/about/objects/sketchbook.png" alt="" width="769" height="800"></span>
+            <span class="obj__label"><strong>Portraits</strong><span>Painted on Procreate</span></span>
+          </button>
+
+          <button class="obj obj--tickets" type="button" data-open="music" data-obj="tickets" aria-label="Open music: singing, radio, and concerts">
+            <span class="obj__pin obj__pin--navy" aria-hidden="true"></span>
+            <span class="obj__visual">
+              <img class="obj__image" src="assets/img/about/objects/tickets.png" alt="" width="800" height="532">
+              <span class="obj__ticket-copy" aria-hidden="true"><b>LIVE</b><span>voice · radio · stage</span></span>
+            </span>
+            <span class="obj__label"><strong>Music</strong><span>Singing, radio, concerts</span></span>
+          </button>
+
+          <button class="obj obj--bowl" type="button" data-open="making" data-obj="bowl" aria-label="Open things I make with friends">
+            <span class="obj__visual"><img class="obj__image" src="assets/img/about/objects/bowl.png" alt="" width="800" height="532"></span>
+            <span class="obj__label"><strong>Making things</strong><span>Pottery &amp; the Fence</span></span>
+          </button>
+
+          <button class="obj obj--cat" type="button" data-open="cats" data-obj="cat" aria-label="Open foster cats">
+            <span class="obj__visual"><img class="obj__image" src="assets/img/about/objects/cat.png" alt="" width="800" height="532"></span>
+            <span class="obj__label"><strong>Cats</strong><span>Six fosters so far</span></span>
+          </button>
+
         </div>
       </section>
+
+      <div class="viewer" data-viewer aria-hidden="true">
+        <button class="viewer__backdrop" type="button" data-close tabindex="-1" aria-label="Pin the story back"></button>
+        <div class="viewer__dialog" role="dialog" aria-modal="true" aria-label="About Priyal">
+          <button class="viewer__close" type="button" data-close aria-label="Pin it back">
+            <span>Pin it back</span><i aria-hidden="true">×</i>
+          </button>
+
+          <!-- the zine: paginated -->
+          <article class="viewer__panel viewer__panel--mag" data-panel="research" aria-label="What I study and how I got here">
+            <div class="mag" data-mag>
+              <div class="mag__spread is-active" data-page="1">
+                <div class="mag__page mag__page--feature">
+                  <p class="mag__folio">01</p>
+                  <p class="viewer__kicker">What I study now</p>
+                  <h2>How people decide with AI</h2>
+                  <p class="mag__standfirst">I&rsquo;m an HCI researcher at Carnegie Mellon, working with Aarti Singh at the NSF AI Institute for Societal Decision Making.</p>
+                  <p>I study what people hand over to AI when they rely on it, how AI shapes what they believe, and how institutions can hold these systems accountable.</p>
+                  <p>I focus on AI because it&rsquo;s an emerging technology, so how people use it, and the rules around it, are still taking shape.</p>
+                </div>
+                <div class="mag__page mag__page--essay">
+                  <p class="mag__folio">02</p>
+                  <button class="mag__curl" type="button" data-mag-curl aria-label="Turn the page"></button>
+                  <p class="mag__section">Where it started</p>
+                  <p>From 2022 to 2025 I was a user researcher at Razorpay and Microsoft. I saw good research get ignored when it arrived after a team had already made up its mind.</p>
+                  <p>So I started bringing research in earlier. At Microsoft I wrote a white paper for Outlook leadership on bringing Copilot in responsibly, and it shifted the roadmap toward user trust and control.</p>
+                </div>
+              </div>
+
+              <div class="mag__spread" data-page="2">
+                <div class="mag__page mag__page--conclusion">
+                  <p class="mag__folio">03</p>
+                  <p class="mag__section">What I want to do</p>
+                  <p>I want to do research that holds up, and that the people making decisions about AI can actually use.</p>
+                </div>
+                <div class="mag__page mag__page--contact-sheet">
+                  <p class="mag__folio">04</p>
+                  <figure><img src="assets/img/about/policy-workshop-web.jpg" alt="Priyal discussing policy questions beside a whiteboard" width="1800" height="1350" loading="lazy"><figcaption>At a policy workshop</figcaption></figure>
+                </div>
+              </div>
+
+              <nav class="mag__controls" aria-label="Notebook pages">
+                <button type="button" data-mag-prev aria-label="Previous page">&larr;</button>
+                <span>Page <strong data-mag-current>1</strong> of 2</span>
+                <button class="mag__next" type="button" data-mag-next aria-label="Next page">Next &rarr;</button>
+              </nav>
+            </div>
+          </article>
+
+          <article class="viewer__panel" data-panel="conference" aria-label="Conferences">
+            <div class="story story--conference">
+              <div class="story__copy">
+                <p class="viewer__kicker">Conferences</p>
+                <h2>CHI and BASIS, 2026.</h2>
+                <p>At CHI 2026 in Barcelona, our paper on how errors in automatic captions change the way people judge a speaker was presented.</p>
+                <p>At the U.S. AI Policy Hackathon, run by the Berkeley AI Safety Initiative (BASIS), my teammate and I won the Deepfakes and Election Integrity track.</p>
+                <p>Someone once told me to go to the sessions in my own area, and also to a few that have nothing to do with my work. I try to do both.</p>
+              </div>
+              <div class="story__plates story__plates--two">
+                <figure><img src="assets/img/about/chi-2026-web.jpg" alt="Priyal at CHI 2026 in Barcelona" width="1199" height="1600" loading="lazy"><figcaption>CHI 2026, Barcelona</figcaption></figure>
+                <figure><img src="assets/img/about/basis-web.jpg" alt="Priyal at the Berkeley AI Safety Initiative" width="1600" height="1200" loading="lazy"><figcaption>Berkeley AI Safety Initiative</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="viewer__panel" data-panel="portraits" aria-label="Digital portraits">
+            <div class="sketchbook">
+              <div class="sketchbook__page">
+                <h2 class="sketchbook__title">Digital portraits</h2>
+                <div class="sketchbook__row">
+                  <figure class="tilt-l"><a href="assets/img/about/digital-portrait-01.jpg" target="_blank" rel="noopener"><img src="assets/img/about/digital-portrait-01.jpg" alt="A digital portrait painted by Priyal" width="2048" height="2048" loading="lazy"></a></figure>
+                  <figure class="tilt-r"><a href="assets/img/about/digital-portrait-02.jpg" target="_blank" rel="noopener"><img src="assets/img/about/digital-portrait-02.jpg" alt="A digital portrait painted by Priyal" width="2048" height="2048" loading="lazy"></a></figure>
+                </div>
+                  <figure class="tilt-r sketchbook__wide"><a href="assets/img/about/digital-portrait-03.jpg" target="_blank" rel="noopener"><img src="assets/img/about/digital-portrait-03.jpg" alt="A digital portrait painted by Priyal" width="1106" height="742" loading="lazy"></a></figure>
+              </div>
+              <div class="sketchbook__page">
+                  <figure class="tilt-l sketchbook__square"><a href="assets/img/about/digital-portrait-04.jpg" target="_blank" rel="noopener"><img src="assets/img/about/digital-portrait-04.jpg" alt="A digital portrait painted by Priyal" width="1396" height="1398" loading="lazy"></a></figure>
+                  <figure class="tilt-r"><a href="assets/img/about/digital-portrait-05.jpg" target="_blank" rel="noopener"><img src="assets/img/about/digital-portrait-05.jpg" alt="A digital painting of a cat&rsquo;s eyes by Priyal" width="1394" height="401" loading="lazy"></a></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="viewer__panel" data-panel="music" aria-label="Music">
+            <div class="story story--music">
+              <div class="story__copy">
+                <p class="viewer__kicker">Music</p>
+                <h2>Trained in Hindustani classical music.</h2>
+                <p>In college I also hosted a radio show and sang with bands. I organized a series of four concerts in different genres, attended by over 100,000 people.</p>
+              </div>
+              <div class="story__plates story__plates--lead">
+                <figure><img src="assets/img/about/singing-ensemble.jpg" alt="Priyal singing with a vocal ensemble on stage" width="1125" height="750" loading="lazy"><figcaption>Singing with an ensemble</figcaption></figure>
+                <figure><img src="assets/img/about/radio-hosting.jpg" alt="Priyal hosting a college radio show" width="900" height="503" loading="lazy"><figcaption>College radio</figcaption></figure>
+                <figure><img src="assets/img/about/organizing-concerts.jpg" alt="Priyal greeting the audience backstage at a university concert" width="1200" height="691" loading="lazy"><figcaption>Organizing concerts</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="viewer__panel" data-panel="making" aria-label="Making things with friends">
+            <div class="story story--making">
+              <div class="story__copy">
+                <p class="viewer__kicker">Making things</p>
+                <h2>Made with friends.</h2>
+                <p>Pottery afternoons, and painting the Fence at 2am. The Fence is a landmark on Carnegie Mellon&rsquo;s campus that student groups take turns repainting, usually overnight.</p>
+              </div>
+              <div class="story__plates story__plates--two">
+                <figure><img src="assets/img/about/pottery-with-friends.jpg" alt="Priyal and friends holding hand-painted pottery" width="900" height="1350" loading="lazy"><figcaption>Pottery day</figcaption></figure>
+                <figure><img src="assets/img/about/painting-the-fence.jpg" alt="Priyal and friends after painting the Carnegie Mellon Fence" width="1200" height="900" loading="lazy"><figcaption>Our MHCI cohort&rsquo;s turn at the Fence</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="viewer__panel" data-panel="cats" aria-label="Foster cats">
+            <div class="story story--cats">
+              <div class="story__copy">
+                <p class="viewer__kicker">Cats</p>
+                <h2>Cat mom.</h2>
+                <p>I&rsquo;ve fostered six cats so far: Luna, Zoro, Doja, Nick, Momo, and Tux.</p>
+              </div>
+              <div class="story__cats">
+                <figure><img src="assets/img/about/cats.jpg" alt="Priyal sitting with two black-and-white foster cats" width="800" height="788" loading="lazy"></figure>
+                <figure><img src="assets/img/about/cats-03.jpg" alt="Two kittens asleep in a zebra-print blanket" width="1000" height="1000" loading="lazy"></figure>
+                <figure><img src="assets/img/about/cats-02.jpg" alt="An orange and white cat peeking out from under a cabinet" width="1000" height="1000" loading="lazy"></figure>
+                <figure><img src="assets/img/about/cats-04.jpg" alt="An orange cat asleep by a window, wrapped in a blanket" width="1000" height="1000" loading="lazy"></figure>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
 
       <div id="site-footer"></div>
     </main>
   </div>
 
-  <script src="js/shell.js?v=20260814scrim1" defer></script>
+  <script src="js/shell.js?v=20260902footer1" defer></script>
+  <script src="js/about-paper.js?v=20261022paper3" defer></script>
 </body>
 </html>

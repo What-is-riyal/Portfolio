@@ -1123,6 +1123,35 @@
   }
 }
 
+/* Cat mom: four photos pinned in a loose grid */
+.story__cats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.story__cats figure {
+  margin: 0;
+  padding: 9px;
+  background: #fff;
+  box-shadow: 0 10px 22px rgba(60, 52, 36, .18);
+  transform: rotate(-1.5deg);
+}
+
+.story__cats figure:nth-child(2) { transform: rotate(1.8deg); }
+.story__cats figure:nth-child(3) { transform: rotate(1deg); }
+.story__cats figure:nth-child(4) { transform: rotate(-1.2deg); }
+
+.story__cats img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  padding: 0;
+  box-shadow: none;
+}
+
 /* Shared chrome on this page: paper nav scrim, hidden behind open stories, readable footer */
 .page-table .site-nav {
   --nav-scrim-rgb: 237, 230, 214;

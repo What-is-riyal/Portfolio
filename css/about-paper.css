@@ -422,51 +422,51 @@
   transform: translate(-50%, 0) rotate(0deg);
 }
 
-/* Desktop layout: everything fits on the first screen. The notebook and
-   badge sit beside the heading; the other four line the bottom edge.
+/* Desktop layout: everything fits on the first screen, scattered loosely
+   with varied heights and tilts so it reads as a table, not a grid.
    Sizes follow the shorter of width and height so short laptops fit too. */
 .obj--zine {
   --w: clamp(330px, min(34vw, 56vh), 520px);
-  --tilt: -3deg;
-  top: 37%;
-  left: 64%;
+  --tilt: -6deg;
+  top: 39%;
+  left: 61%;
   z-index: 4;
 }
 
 .obj--badge {
   --w: clamp(140px, min(13vw, 23vh), 205px);
-  --tilt: 4deg;
-  top: 38%;
-  left: 87%;
+  --tilt: 10deg;
+  top: 29%;
+  left: 88%;
 }
 
 .obj--sketchbook {
   --w: clamp(150px, min(15vw, 25vh), 225px);
-  --tilt: 3deg;
-  top: 76%;
-  left: 11%;
+  --tilt: -9deg;
+  top: 70%;
+  left: 10%;
 }
 
 .obj--bowl {
   --w: clamp(170px, min(17vw, 27vh), 250px);
-  --tilt: 2deg;
-  top: 81%;
+  --tilt: 5deg;
+  top: 85%;
   left: 31%;
 }
 
 .obj--tickets {
   --w: clamp(230px, min(24vw, 37vh), 350px);
-  --tilt: -7deg;
-  top: 79%;
-  left: 57%;
+  --tilt: -13deg;
+  top: 77%;
+  left: 53%;
   z-index: 3;
 }
 
 .obj--cat {
   --w: clamp(170px, min(18vw, 29vh), 260px);
-  --tilt: -2deg;
-  top: 81%;
-  left: 84%;
+  --tilt: 7deg;
+  top: 73%;
+  left: 81%;
 }
 
 /* Story viewer */
@@ -1248,8 +1248,8 @@
 }
 
 @media (max-width: 1120px) {
-  .obj--zine { top: 40%; left: 67%; }
-  .obj--badge { top: 34%; left: 87%; }
+  .obj--zine { top: 42%; left: 67%; }
+  .obj--badge { top: 27%; left: 88%; }
 }
 
 @media (max-width: 760px) {

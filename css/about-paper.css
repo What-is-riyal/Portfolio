@@ -51,7 +51,7 @@
 
 .table {
   position: relative;
-  min-height: 1300px;
+  height: clamp(700px, 100svh, 1000px);
   overflow: hidden;
   isolation: isolate;
   background-color: var(--about-paper);
@@ -176,7 +176,7 @@
 
 .table__surface {
   position: absolute;
-  inset: 120px 0 0;
+  inset: 0;
 }
 
 .obj {
@@ -422,55 +422,51 @@
   transform: translate(-50%, 0) rotate(0deg);
 }
 
+/* Desktop layout: everything fits on the first screen, scattered loosely
+   with varied heights and tilts so it reads as a table, not a grid.
+   Sizes follow the shorter of width and height so short laptops fit too. */
 .obj--zine {
-  --w: clamp(390px, 40vw, 575px);
-  --tilt: -3deg;
-  top: 55%;
-  left: 45%;
+  --w: clamp(330px, min(34vw, 56vh), 520px);
+  --tilt: -6deg;
+  top: 39%;
+  left: 61%;
   z-index: 4;
 }
 
 .obj--badge {
-  --w: clamp(190px, 18vw, 275px);
-  --tilt: 4deg;
-  top: 40%;
-  left: 76%;
-}
-
-.obj--sketchbook {
-  --w: clamp(190px, 19vw, 275px);
-  --tilt: 3deg;
-  top: 44%;
-  left: 17%;
-}
-
-.obj--tickets {
-  --w: clamp(290px, 28vw, 410px);
-  --tilt: -7deg;
-  top: 78%;
-  left: 68%;
-  z-index: 3;
-}
-
-.obj--bowl {
-  --w: clamp(210px, 21vw, 300px);
-  --tilt: 2deg;
-  top: 76%;
-  left: 17%;
-}
-
-.obj--cat {
-  --w: clamp(205px, 20vw, 290px);
-  --tilt: -2deg;
-  top: 80%;
+  --w: clamp(140px, min(13vw, 23vh), 205px);
+  --tilt: 10deg;
+  top: 29%;
   left: 88%;
 }
 
-.obj--odds {
-  --w: clamp(150px, 15vw, 215px);
+.obj--sketchbook {
+  --w: clamp(150px, min(15vw, 25vh), 225px);
+  --tilt: -9deg;
+  top: 70%;
+  left: 10%;
+}
+
+.obj--bowl {
+  --w: clamp(170px, min(17vw, 27vh), 250px);
   --tilt: 5deg;
-  top: 75%;
-  left: 9%;
+  top: 85%;
+  left: 31%;
+}
+
+.obj--tickets {
+  --w: clamp(230px, min(24vw, 37vh), 350px);
+  --tilt: -13deg;
+  top: 77%;
+  left: 53%;
+  z-index: 3;
+}
+
+.obj--cat {
+  --w: clamp(170px, min(18vw, 29vh), 260px);
+  --tilt: 7deg;
+  top: 73%;
+  left: 81%;
 }
 
 /* Story viewer */
@@ -1152,6 +1148,74 @@
   box-shadow: none;
 }
 
+@media (max-width: 760px) {
+  .table__drag-hint {
+    display: none;
+  }
+}
+
+/* Draggable objects (desktop only; the phone layout is a scrolling grid) */
+@media (min-width: 761px) {
+  .obj {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .obj.is-dragging {
+    cursor: grabbing;
+    transition: opacity .45s ease, filter .2s ease;
+    transform: translate(-50%, -50%) rotate(0deg) scale(1.04);
+    filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .35));
+  }
+}
+
+/* Text printed on the objects scales with the object itself (container
+   units), so it stays on the paper whatever size the object is drawn at.
+   Browsers without container units keep the fixed sizes above. */
+.obj__visual {
+  container-type: inline-size;
+}
+
+/* Notebook: each page's paper runs ~10–51% and ~51–90% of the image;
+   the tape covers the top-left corner. */
+.obj__note {
+  inset: 25% 14% 18% 14%;
+  column-gap: 14%;
+  font-size: 2.5cqw;
+}
+
+/* Badge: the card sits right of centre, ~43–85% across, 50–92% down. */
+.obj__badge-copy {
+  right: 20%;
+  bottom: 17%;
+  left: 45%;
+}
+
+.obj__badge-copy b {
+  font-size: 12cqw;
+}
+
+.obj__badge-copy span {
+  font-size: 2.9cqw;
+}
+
+.obj__badge-copy em {
+  font-size: 5cqw;
+}
+
+/* Ticket: centred in the blue ticket's cream window. */
+.obj__ticket-copy {
+  bottom: 27%;
+}
+
+.obj__ticket-copy b {
+  font-size: 7cqw;
+}
+
+.obj__ticket-copy span {
+  font-size: 2.6cqw;
+}
+
 /* Shared chrome on this page: paper nav scrim, hidden behind open stories, readable footer */
 .page-table .site-nav {
   --nav-scrim-rgb: 237, 230, 214;
@@ -1184,20 +1248,13 @@
 }
 
 @media (max-width: 1120px) {
-  .table {
-    min-height: 1260px;
-  }
-
-  .obj--zine { left: 45%; }
-  .obj--badge { left: 78%; }
-  .obj--sketchbook { left: 17%; }
-  .obj--tickets { left: 66%; }
-  .obj--cat { left: 87%; }
-  .obj--odds { left: 9%; }
+  .obj--zine { top: 42%; left: 67%; }
+  .obj--badge { top: 27%; left: 88%; }
 }
 
 @media (max-width: 760px) {
   .table {
+    height: auto;
     min-height: 0;
     padding: 108px 20px 84px;
   }
@@ -1236,10 +1293,6 @@
 
   .obj--zine {
     grid-column: 1 / -1;
-  }
-
-  .obj__note {
-    font-size: clamp(10px, 2.6vw, 14px);
   }
 
   .obj__label {

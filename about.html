@@ -21,10 +21,10 @@
   <link rel="stylesheet" href="css/grid.css?v=20260811a">
   <link rel="stylesheet" href="css/shell.css?v=20260902footer1">
   <link rel="stylesheet" href="css/pages.css?v=20260817about14">
-  <link rel="stylesheet" href="css/about-paper.css?v=20261127paper6">
-  <link rel="stylesheet" href="css/about-themes.css?v=1">
+  <link rel="stylesheet" href="css/about-paper.css?v=20261127scatter1">
+  <link rel="stylesheet" href="css/about-themes.css?v=7">
 </head>
-<body class="page-about page-table theme-dark" data-shell-base="" data-shell-page="about">
+<body class="page-about page-table theme-dark stories-dark" data-shell-base="" data-shell-page="about">
   <div class="grain" aria-hidden="true"></div>
 
   <!-- torn-paper displacement filters, shared by every torn shape on the page -->
@@ -62,7 +62,7 @@
         <header class="table__heading">
           <p class="table__kicker">About me</p>
           <h1>Off the <em>clock</em>.</h1>
-          <p class="table__lede">I&rsquo;m an HCI researcher at Carnegie Mellon. I study how people understand, trust, and make decisions with AI. Outside research, I sing Hindustani classical music, paint digital portraits, and foster cats. Pick up anything on the table to read more.</p>
+          <p class="table__lede">I&rsquo;m an HCI researcher at Carnegie Mellon. I study how people understand, trust, and make decisions with AI. Outside research, I sing Hindustani classical music, paint digital portraits, and foster cats. Click anything on the table to read more<span class="table__drag-hint">, or drag things around</span>.</p>
         </header>
 
         <div class="table__surface" data-surface aria-label="A table of six paper objects, each opening a different part of Priyal's life">
@@ -120,12 +120,14 @@
         </div>
       </section>
 
-      <div class="viewer" data-viewer aria-hidden="true">
+      <div class="viewer" data-viewer data-field-host aria-hidden="true">
         <button class="viewer__backdrop" type="button" data-close tabindex="-1" aria-label="Pin the story back"></button>
-        <div class="viewer__dialog" role="dialog" aria-modal="true" aria-label="About Priyal">
+        <canvas class="dot-field" data-human-field="56" data-dot-color="157, 145, 255" data-dot-color-muted="255, 255, 255" data-line-color="157, 145, 255" aria-hidden="true"></canvas>
+        <div class="viewer__dialog" data-field-host role="dialog" aria-modal="true" aria-label="About Priyal">
           <button class="viewer__close" type="button" data-close aria-label="Pin it back">
             <span>Pin it back</span><i aria-hidden="true">×</i>
           </button>
+          <canvas class="viewer__network" data-human-field="78" data-dot-color="159, 149, 245" data-dot-color-muted="255, 255, 255" data-line-color="159, 149, 245" aria-hidden="true"></canvas>
 
           <!-- the zine: paginated -->
           <article class="viewer__panel viewer__panel--mag" data-panel="research" aria-label="What I study and how I got here">
@@ -254,6 +256,6 @@
   </div>
 
   <script src="js/shell.js?v=20260902footer1" defer></script>
-  <script src="js/about-paper.js?v=20261022paper3" defer></script>
+  <script src="js/about-paper.js?v=20261127sky1" defer></script>
 </body>
 </html>

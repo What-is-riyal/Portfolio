@@ -1731,6 +1731,8 @@ body.page-about {
   background: #f2f2f7;
 }
 
+.play-card--madworld .play-card__visual { background: #ece5d6; }
+.play-card--corda .play-card__visual { background: #ece5d6; }
 .play-card--ai-os .play-card__visual { background: #11121c; }
 .play-card--ephemeral .play-card__visual { background: #f2f0ff; }
 .play-card--aiducation .play-card__visual { background: #edf3fa; }

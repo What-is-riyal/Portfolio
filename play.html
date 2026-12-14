@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/grid.css?v=20260811a">
   <link rel="stylesheet" href="css/shell.css?v=20260814scrim2">
-  <link rel="stylesheet" href="css/pages.css?v=20261213play2">
+  <link rel="stylesheet" href="css/pages.css?v=20261214tone1">
 </head>
 <body class="page-play" data-shell-base="" data-shell-page="play">
   <div class="grain" aria-hidden="true"></div>
@@ -144,11 +144,25 @@
             </div>
           </a>
 
-          <a href="work/miscommunication-in-texting.html" class="play-card play-card--miscommunication">
-            <div class="play-card__visual"><img src="assets/img/play/miscommunication-collage.jpg" width="1200" height="800" alt="" loading="lazy"></div>
+          <div class="play-card play-card--miscommunication play-card--stretch">
+            <div class="play-card__visual">
+              <div class="tone-demo" data-tone="fine">
+                <div class="tone-demo__chat" aria-hidden="true">
+                  <p class="tone-demo__bubble tone-demo__bubble--them">Can we move dinner to 9?</p>
+                  <p class="tone-demo__bubble tone-demo__bubble--me">ok.</p>
+                  <p class="tone-demo__reading" aria-live="polite">Reads as: <strong data-tone-reading>“Sure, 9 works.”</strong></p>
+                </div>
+                <div class="tone-demo__controls" role="group" aria-label="Read the reply as">
+                  <span class="tone-demo__label">Read it as</span>
+                  <button type="button" data-tone-pick="annoyed" aria-pressed="false">Annoyed</button>
+                  <button type="button" data-tone-pick="fine" aria-pressed="true">Fine</button>
+                  <button type="button" data-tone-pick="rushed" aria-pressed="false">Rushed</button>
+                </div>
+              </div>
+            </div>
             <div class="play-card__body">
               <span class="play-card__external">Research project</span>
-              <h2>Miscommunication in Texting</h2>
+              <h2><a href="work/miscommunication-in-texting.html" class="play-card__link">Miscommunication in Texting</a></h2>
               <p class="play-thumb">A research project examining how tone, context, and cultural expectations shape the interpretation of text messages</p>
               <div class="play-keywords">
                 <span>User research</span>
@@ -156,7 +170,7 @@
                 <span>Culture</span>
               </div>
             </div>
-          </a>
+          </div>
 
         </div>
 
@@ -174,5 +188,26 @@
   </div>
 
   <script src="js/shell.js?v=20260814scrim1" defer></script>
+  <script>
+    // Miscommunication card: the same reply, read three ways.
+    document.querySelectorAll('.tone-demo').forEach(function (demo) {
+      var readings = {
+        annoyed: '“Fine. Whatever.”',
+        fine: '“Sure, 9 works.”',
+        rushed: '“Can’t talk, yes.”'
+      };
+      var out = demo.querySelector('[data-tone-reading]');
+      demo.querySelectorAll('[data-tone-pick]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tone = btn.getAttribute('data-tone-pick');
+          demo.setAttribute('data-tone', tone);
+          out.textContent = readings[tone];
+          demo.querySelectorAll('[data-tone-pick]').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+        });
+      });
+    });
+  </script>
 </body>
 </html>

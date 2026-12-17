@@ -1,4 +1,11 @@
 /* Match the first fold and reading width of the Work case studies. */
+.ais-research-page.ais-theme--boldband,
+.ais-research-page.ais-theme--madworld {
+  --ais-paper: var(--case-paper);
+  --ais-paper-deep: var(--case-paper);
+  --ais-rule: var(--case-border);
+}
+
 .seal-brief-page .case-hero--dark {
   min-height: 88vh;
   padding: 104px 0 80px;

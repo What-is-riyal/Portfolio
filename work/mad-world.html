@@ -1,57 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <title>Mad World: multi-model AI debate rooms | Priyal Shrivastava</title>
-  <meta name="description" content="A debate room where AI models from different labs argue a question, cite live sources, and a judge model tracks where the argument stands.">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/grid.css?v=20260812a"><link rel="stylesheet" href="../css/shell.css?v=20260902footer1"><link rel="stylesheet" href="../css/section-rail.css?v=20260812theme2"><link rel="stylesheet" href="../css/case-system.css?v=20260814scrim1"><link rel="stylesheet" href="../css/ais-projects.css?v=20261213concepts1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Mad World: beyond the single answer | Priyal Shrivastava</title>
+<meta name="description" content="An exploration of how conversational AI can help people examine competing arguments and exercise their own judgment.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/grid.css?v=20260812a"><link rel="stylesheet" href="../css/shell.css?v=20260902footer1"><link rel="stylesheet" href="../css/section-rail.css?v=20260812theme2"><link rel="stylesheet" href="../css/case-system.css?v=20260814scrim1"><link rel="stylesheet" href="../css/ais-projects.css?v=20261213concepts1"><link rel="stylesheet" href="../css/play-projects.css?v=20261216paper1">
 </head>
 <body class="case-study case-study--dark-hero ais-case ais-theme--madworld seal-brief-page ais-research-page" data-shell-base="../" data-shell-page="play">
-  <div class="grain" aria-hidden="true"></div><div class="progress" id="progress" aria-hidden="true"></div><nav id="section-rail" class="section-rail" aria-label="On this page"></nav><div id="site-nav"></div>
-  <main id="main">
-    <section class="case-hero case-hero--dark"><div class="container">
-      <div class="ais-status">Live tool · madworld.space</div><p class="eyebrow">AI interfaces · multi-model debate</p><p class="q-label">Mad World</p>
-      <h1>Most AI agrees with you. This one argues.</h1>
-      <p class="hero-standfirst">Mad World puts AI models from different labs in one room. They answer the same question, challenge each other, and cite live sources, while a judge model tracks where the argument stands.</p>
-    </div></section>
-    <section class="snapshot"><div class="container"><div class="snapshot-grid">
-      <div class="snap-item"><p class="s-label">Role</p><p class="s-value">Idea and product design</p></div><div class="snap-item"><p class="s-label">Team</p><p class="s-value">With Praveen Jangid<small>development</small></p></div><div class="snap-item"><p class="s-label">Year</p><p class="s-value">2026</p></div><div class="snap-item"><p class="s-label">Users</p><p class="s-value">100<small>organic, no paid promotion</small></p></div>
-    </div></div></section>
-
-    <section class="strip" id="problem" data-rail="Problem"><div class="container">
-      <div class="seal-brief-heading"><p class="kicker">01 · Problem</p><h2>One model, one point of view</h2><p class="seal-brief-intro">People now bring real decisions to a chatbot. A single model tends to agree with the person asking, and it can sound certain because nothing in the conversation challenges it.</p></div>
-      <div class="seal-two-column"><div><h3>What gets lost</h3><p class="seal-body-copy">When one model answers, the person sees a single, confident position. They cannot tell which parts of the answer another model would dispute, or which claims need checking before they act.</p></div><aside class="seal-question"><span>Design question</span><p>How can a chat interface show people where an answer is contested?</p></aside></div>
-    </div></section>
-
-    <section class="strip" id="build" data-rail="What we built"><div class="container">
-      <div class="seal-brief-heading"><p class="kicker">02 · What we built</p><h2>A room with several labs in it</h2><p class="seal-brief-intro">Models from different labs have no reason to flatter each other. Mad World gives them opposing sides and a neutral reader.</p></div>
-      <ol class="seal-outline">
-        <li><div class="seal-outline__number">1</div><div><h3>Debate room</h3><p class="seal-body-copy">Two models from different labs take opposing sides of the question. Each answers, responds to the other, and cites live sources.</p></div></li>
-        <li><div class="seal-outline__number">2</div><div><h3>Judge</h3><p class="seal-body-copy">A neutral judge model reads every round and reports what is agreed, what is still contested, and which way the room is leaning.</p></div></li>
-        <li><div class="seal-outline__number">3</div><div><h3>Lean meter</h3><p class="seal-body-copy">A running 0–100 reading of where the argument stands, updated after each round.</p></div></li>
-        <li><div class="seal-outline__number">4</div><div><h3>Council mode</h3><p class="seal-body-copy">Three to five models answer independently, then blind-rank each other's anonymized answers.</p></div></li>
-      </ol>
-      <div class="ais-visual-grid ais-visual-grid--wide ais-research-figures"><figure class="seal-figure"><img src="../assets/img/madworld/mw-room.jpg" alt="A Mad World debate room: a lean meter at 58, a Bull argument from one model, a Bear rebuttal from another, and the judge's note" loading="lazy"><figcaption>A debate room on a bank's quarterly earnings. The lean meter sits at the top, the two sides argue below it, and the judge's note follows each round.</figcaption></figure></div>
-    </div></section>
-
-    <section class="strip" id="debate" data-rail="A debate"><div class="container">
-      <div class="seal-brief-heading"><p class="kicker">03 · A debate, start to finish</p><h2>A founder tests an idea</h2><p class="seal-brief-intro">A founder brings a product idea. Two advisors on different models take it apart from different angles, and push back on each other's reasoning as well as on the idea. The judge's closing summary names where they agree and where they still disagree, so the person can decide what to check next.</p></div>
-      <div class="ais-visual-grid ais-research-figures"><figure class="seal-figure"><img src="../assets/img/madworld/mw-verdict.jpg" alt="The founder's question and the room's verdict" loading="lazy"><figcaption>The founder's question and where the room ended up.</figcaption></figure><figure class="seal-figure"><img src="../assets/img/madworld/mw-exchange.jpg" alt="Two advisors on different models arguing about the idea" loading="lazy"><figcaption>The two advisors disagree with each other, as well as with the founder.</figcaption></figure></div>
-      <div class="ais-visual-grid ais-visual-grid--wide ais-research-figures"><figure class="seal-figure" style="max-width:760px"><img src="../assets/img/madworld/mw-judge.jpg" alt="The judge's closing summary" loading="lazy"><figcaption>The judge's closing summary.</figcaption></figure></div>
-    </div></section>
-
-    <section class="strip" id="result" data-rail="Result"><div class="container">
-      <div class="seal-brief-heading"><p class="kicker">04 · Result</p><h2>100 organic users</h2><p class="seal-brief-intro">Mad World is live in a free beta. 100 people have used it so far, with no paid promotion.</p></div>
-      <div class="ais-launch-card ais-launch-card--light"><div><h3>Try Mad World</h3><p>Browse the public example debates, or sign in and start a room with your own question.</p></div><a class="ais-button" href="https://www.madworld.space/" target="_blank" rel="noopener noreferrer">Open madworld.space ↗</a></div>
-      <div class="ais-actions"><a class="ais-button" href="https://www.madworld.space/examples" target="_blank" rel="noopener noreferrer">Browse example debates ↗</a></div>
-    </div></section>
-
-    <section class="case-ending" id="next" data-rail="Next"><div class="container">
-      <div class="case-next"><p class="label">Next project</p><a href="recommender-systems-audit.html"><span><span class="case-next__eyebrow">Recommender systems · simulation</span><span class="case-next__title">CORDA: a common testbed for alternative feed rankers</span></span><span aria-hidden="true">→</span></a></div>
-    </div><div id="site-footer"></div></section>
-  </main>
-  <script src="../js/shell.js?v=20260902footer1" defer></script><script src="../js/case-system.js?v=20260812b" defer></script><script src="../js/section-rail.js?v=20260808h" defer></script>
-</body>
-</html>
+<div class="grain" aria-hidden="true"></div><div class="progress" id="progress" aria-hidden="true"></div><nav id="section-rail" class="section-rail" aria-label="On this page"></nav><div id="site-nav"></div>
+<main id="main">
+<section class="case-hero case-hero--dark" data-field-host><canvas class="case-hero__network" data-human-field="82" data-dot-color="231, 167, 122" data-line-color="231, 167, 122" data-dot-color-muted="255, 255, 255" aria-hidden="true"></canvas><div class="container">
+<p class="eyebrow">Independent project · 2026 · Live beta</p><p class="q-label">Mad World</p><h1>Beyond the single answer</h1>
+<p class="hero-standfirst">An exploration of how conversational AI can help people examine competing arguments rather than settle for the first answer they receive.</p>
+</div></section>
+<section class="snapshot"><div class="container"><div class="snapshot-grid">
+<div class="snap-item"><p class="s-label">My role</p><p class="s-value">Conception and product design</p></div><div class="snap-item"><p class="s-label">Collaborator</p><p class="s-value">Praveen Jangid<small>development</small></p></div><div class="snap-item"><p class="s-label">Status</p><p class="s-value">Live public beta</p></div><div class="snap-item"><p class="s-label">Early reach</p><p class="s-value">About 115 organic users<small>shared on Reddit, no paid promotion</small></p></div>
+</div></div></section>
+<section class="strip" id="motivation" data-rail="Motivation"><div class="container"><div class="seal-brief-heading">
+<h2>Why should AI give us just one answer?</h2>
+<p class="seal-brief-intro">When I used conversational AI to think through difficult questions, I often found myself challenging its answers. It was only after several rounds of questioning that I encountered arguments or considerations I had initially overlooked. Receiving an immediate answer was convenient, but I began to wonder whether it was helping me become better at reasoning through these questions myself.</p>
+<p class="seal-brief-intro">I wanted to explore what an AI interface might look like if encountering disagreement were part of the interaction rather than something the user had to initiate. That question became Mad World.</p></div>
+<div class="seal-question"><span>Research question</span><p>How might we design conversational AI that helps people examine competing arguments and exercise their own judgment?</p></div></div></section>
+<section class="strip" id="interaction" data-rail="Interaction model"><div class="container">
+<div class="seal-brief-heading"><h2>Make alternative arguments part of the interaction</h2><p class="seal-brief-intro">A conventional assistant gives one answer and leaves the user to request a challenge. Mad World makes multiple arguments visible in the same conversation. The interface is intended to support examination. It does not establish that the models are right or that people make better decisions.</p></div>
+<div class="mw-compare" aria-label="Comparison of a conventional assistant interaction and Mad World's deliberation interaction"><article><h3>Single-answer assistant</h3><ol><li>You ask a question</li><li>One model responds</li><li>You evaluate it or ask for a challenge</li></ol></article><article><h3>Mad World</h3><ol><li>You ask a question</li><li>Models present and challenge arguments</li><li>A judge summarizes agreement and open disagreement</li><li>You evaluate, challenge, or redirect</li></ol></article></div>
+</div></section>
+<section class="strip" id="research" data-rail="Research context"><div class="container">
+<div class="seal-brief-heading"><h2>Debate has promise, and known failure modes</h2><p class="seal-brief-intro">Research on multi-agent debate gave me a reason to explore the interaction, not a guarantee of better answers. Du and colleagues reported improvements on factuality and reasoning tasks when models proposed and debated answers over several rounds. Smit and colleagues found that debate systems did not reliably outperform other prompting strategies without careful tuning. Wynn and colleagues described cases where a model moved from a correct answer to an incorrect one after hearing persuasive peer reasoning.</p><p class="seal-brief-intro">I used this tension to shape the product question: how could an interface expose disagreement and keep the user involved, while making the limits of model consensus visible?</p></div>
+<div class="ais-actions"><a class="ais-button" href="https://arxiv.org/abs/2305.14325" target="_blank" rel="noopener noreferrer">Du et al. · Multiagent debate ↗</a><a class="ais-button" href="https://proceedings.mlr.press/v235/smit24a.html" target="_blank" rel="noopener noreferrer">Smit et al. · Debate strategies ↗</a><a class="ais-button" href="https://arxiv.org/abs/2509.05396" target="_blank" rel="noopener noreferrer">Wynn et al. · Debate failure modes ↗</a></div>
+</div></section>
+<section class="strip" id="experience" data-rail="The experience"><div class="container">
+<div class="seal-brief-heading"><h2>From a question to a deliberation</h2><p class="seal-brief-intro">The product offers several ways to frame a question, because weighing two positions, testing a claim, and finding possible options call for different discussions.</p></div>
+<ol class="seal-outline">
+<li><div class="seal-outline__number">1</div><div><h3>Choose a discussion structure</h3><p class="seal-body-copy">Start an open Discussion or Council, or use templates such as Bull vs Bear, Prosecute a claim, Find options, and Make a decision.</p></div></li>
+<li><div class="seal-outline__number">2</div><div><h3>Hear arguments and inspect sources</h3><p class="seal-body-copy">Models from different labs can respond to one another and search the live web. Source links give the user a path to inspect a claim. A citation makes a claim checkable, but does not make it true.</p></div></li>
+<li><div class="seal-outline__number">3</div><div><h3>Keep the user in the conversation</h3><p class="seal-body-copy">The user can challenge a claim or add context while the room is running. They decide what to accept, investigate, or leave unresolved.</p></div></li>
+<li><div class="seal-outline__number">4</div><div><h3>See what remains contested</h3><p class="seal-body-copy">A judge summarizes points of agreement and open disagreement. For decision-shaped questions, the lean meter gives an AI-generated reading of the discussion’s direction, not a calibrated probability.</p></div></li>
+</ol>
+<div class="ais-visual-grid ais-visual-grid--wide ais-research-figures"><figure class="seal-figure"><img src="../assets/img/madworld/mw-room.jpg" alt="Live Mad World example about HDFC Bank, with bull and bear arguments, a lean meter, and the judge's summary" loading="lazy"><figcaption>An actual debate room. The arguments, linked sources, and judge’s summary sit together so a reader can follow how the discussion develops.</figcaption></figure></div>
+</div></section>
+<section class="strip" id="modes" data-rail="Two modes"><div class="container">
+<div class="seal-brief-heading"><h2>Should models debate, or answer independently first?</h2><p class="seal-brief-intro">Mad World has two approaches to multi-model reasoning. They make different interaction choices, and the product has not experimentally compared their outcomes.</p></div>
+<div class="mw-compare mw-compare--modes"><article><h3>Discussion</h3><ol><li>Models exchange arguments</li><li>They critique and respond over rounds</li><li>A judge tracks the discussion</li><li>The user can intervene</li></ol><p>Back-and-forth may surface weaknesses. It can also encourage conformity or reinforce a shared mistake.</p></article><article><h3>Council</h3><ol><li>Models answer independently</li><li>Responses are anonymized</li><li>Models rank one another’s answers</li><li>A top answer or synthesis is returned</li></ol><p>Council’s independent-then-rank structure is inspired by Andrej Karpathy’s open-source <a href="https://github.com/karpathy/llm-council" target="_blank" rel="noopener noreferrer">llm-council project ↗</a>.</p></article></div>
+</div></section>
+<section class="strip" id="example" data-rail="A real debate"><div class="container">
+<div class="seal-brief-heading"><h2>Putting the premise itself up for debate</h2><p class="seal-brief-intro">One public discussion asks whether a multi-model product can produce more truthful and insightful answers than a single, stronger model. The transcript is useful as a product example because the room examines the assumption behind its own design. Its claims are model-generated arguments, not a scientific result.</p></div>
+<div class="mw-transcript">
+<article><span>Original question</span><p>Can multiple capable, lower-cost models in debate produce more truthful and insightful results than one powerful model?</p></article>
+<article><span>Argument for debate · DeepSeek V4 Pro</span><p>DeepSeek argues that models can catch one another’s omissions and that structured critique may improve an answer. It also says this depends on adversarial structure and a moderator that rewards source checking over agreement.</p></article>
+<article><span>Counterargument · Kimi K2.5</span><p>Kimi questions whether different products have sufficiently independent blind spots. It also raises latency and cost, and argues that a single model may work better for tasks requiring sustained context.</p></article>
+<article><span>How the exchange shifts</span><p>As the discussion continues, the models return to the conditions debate depends on. They raise the risk that models can share errors or converge on a persuasive but incorrect answer.</p></article>
+<article><span>Agreement and open question</span><p>They agree that unstructured debate is no guarantee of improvement. They do not resolve when model differences are independent enough, or which tasks benefit from debate rather than one capable model.</p></article></div>
+<div class="ais-actions"><a class="ais-button" href="https://www.madworld.space/d/hdNQj49l7dErnizK" target="_blank" rel="noopener noreferrer">Read the full public transcript ↗</a></div>
+</div></section>
+<section class="strip" id="reflection" data-rail="What it raises"><div class="container"><div class="seal-brief-heading">
+<h2>Does making AI better at deliberation make people better at deliberation?</h2><p class="seal-brief-intro">Mad World makes competing arguments easier to encounter, but those arguments still come from AI. Models from different labs may share assumptions. A judge adds another layer of AI judgment, and citations do not guarantee correct claims. More arguments can also add cognitive load or make opposing positions look equally credible when they are not.</p>
+<p class="seal-brief-intro">There is a further tension I want to understand. If the system automatically supplies counterarguments, does it help people notice assumptions, or does it remove the practice of generating those arguments themselves? The product makes this question tangible, but it has not answered it.</p></div></div></section>
+<section class="strip" id="next-study" data-rail="Next research"><div class="container">
+<div class="seal-brief-heading"><h2>From better answers to better reasoning</h2><p class="seal-brief-intro">I want to study how different forms of assistance affect both the decision in front of a person and the reasoning they can do later, without AI. A proposed study would compare a single-model assistant, a multi-model debate, and a system that asks people to state their own reasoning before showing AI-generated arguments.</p></div>
+<div class="mw-study" aria-label="Proposed future study comparing three forms of AI assistance"><article><span>A</span><h3>Single answer</h3><p>Conventional conversational assistant</p></article><article><span>B</span><h3>Debate</h3><p>Competing AI-generated arguments</p></article><article><span>C</span><h3>Reason first</h3><p>Person articulates their view before seeing debate</p></article></div>
+<p class="seal-body-copy mw-reading">I would examine whether people identify assumptions, generate alternatives on their own, justify a conclusion, respond to new information, and perform on a later unassisted reasoning task. This study is proposed future work.</p>
+<p class="mw-closing">I want to build AI systems that help us make better decisions today while developing our capacity to make better decisions tomorrow.</p></div></section>
+<section class="strip" id="credits" data-rail="Project details"><div class="container"><div class="seal-brief-heading"><h2>Project details</h2></div>
+<dl class="mw-credits"><div><dt>Project</dt><dd>Independent project conceived by Priyal Shrivastava and developed collaboratively with Praveen Jangid.</dd></div><div><dt>Contributions</dt><dd>Priyal shaped the research question, product concept, and interaction design. Praveen led development. Implementation details are not documented here.</dd></div><div><dt>Inspiration</dt><dd>Council mode draws on the independent response and ranking structure in Andrej Karpathy’s llm-council.</dd></div><div><dt>Status</dt><dd>Public beta launched in 2026. The approximately 115-user figure is the project’s reported organic reach. The precise analytics definition was not available, so it is not labeled as registered, active, or unique users.</dd></div></dl>
+<p class="mw-closing"><a href="https://www.madworld.space/" target="_blank" rel="noopener noreferrer">Live platform ↗</a> · <a href="https://www.madworld.space/examples" target="_blank" rel="noopener noreferrer">Public examples ↗</a> · <a href="https://www.madworld.space/about" target="_blank" rel="noopener noreferrer">About Mad World ↗</a></p></div></section>
+<section class="case-ending" id="next" data-rail="Next"><div class="container"><div class="case-next"><p class="label">Next project</p><a href="recommender-systems-audit.html"><span><span class="case-next__eyebrow">Recommender systems · simulation</span><span class="case-next__title">CORDA: a common testbed for alternative feed rankers</span></span><span aria-hidden="true">→</span></a></div></div><div id="site-footer"></div></section>
+</main>
+<script src="../js/shell.js?v=20260902footer1" defer></script><script src="../js/case-system.js?v=20260812b" defer></script><script src="../js/section-rail.js?v=20260808h" defer></script>
+</body></html>

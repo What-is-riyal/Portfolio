@@ -28,12 +28,35 @@
     { label: 'CV', href: 'resume.html', external: false, suffix: ' ↗', resolveBase: true },
   ];
 
+  // Alternate navs, chosen with <body data-shell-nav="...">. The professor
+  // page (play.html) keeps visitors on research and experiments. A visit that
+  // starts there carries the same nav to the pages it links to (see
+  // readShellOpts); `home` is true only on play.html itself.
+  const NAV_SETS = {
+    professor: {
+      brand: (b) => `${b}play.html`,
+      items: [
+        { id: 'resume', label: 'Resume', href: () => 'https://shrivastavapriyal.github.io' },
+        { id: 'experiments', label: 'Experiments', href: (b, home) => (home ? '#play' : `${b}play.html#play`) },
+        { id: 'about', label: 'About', href: (b) => `${b}about.html` },
+      ],
+      footerLinks: [
+        { label: 'Industry portfolio', href: 'index.html', external: false, suffix: ' →', resolveBase: true },
+      ],
+    },
+  };
+
+  // Pages that always keep the shared nav. Opening one ends a professor visit.
+  const SHARED_NAV_PAGES = ['', 'index', 'index.html', 'playground', 'playground.html'];
+  const NAV_STORE_KEY = 'shellNav';
+
   function navHtml(opts) {
     const base = opts.base || '';
     const page = opts.page || '';
-    const brandHref = `${base}index.html`;
-    const links = NAV_ITEMS.map((item) => {
-      const href = item.href(base);
+    const set = NAV_SETS[opts.nav];
+    const brandHref = set ? set.brand(base) : `${base}index.html`;
+    const links = (set ? set.items : NAV_ITEMS).map((item) => {
+      const href = item.href(base, opts.navHome);
       const active = page === item.id ? ' is-active accent' : '';
       return `<li><a href="${href}" class="u-draw${active}">${item.label}</a></li>`;
     }).join('\n          ');
@@ -50,7 +73,8 @@
 
   function footerHtml(opts) {
     const base = opts.base || '';
-    const items = FOOTER_LINKS.map((link) => {
+    const set = NAV_SETS[opts.nav];
+    const items = FOOTER_LINKS.concat(set ? set.footerLinks : []).map((link) => {
       let href = link.resolveBase ? `${base}${link.href}` : link.href;
       const ext = link.external ? ' target="_blank" rel="noopener noreferrer"' : '';
       const suffix = link.suffix
@@ -92,11 +116,30 @@
     el.outerHTML = footerHtml(opts);
   }
 
+  function readNavStore() {
+    try { return window.sessionStorage.getItem(NAV_STORE_KEY) || ''; } catch (e) { return ''; }
+  }
+
+  function writeNavStore(value) {
+    try {
+      if (value) window.sessionStorage.setItem(NAV_STORE_KEY, value);
+      else window.sessionStorage.removeItem(NAV_STORE_KEY);
+    } catch (e) { /* storage blocked: pages fall back to the shared nav */ }
+  }
+
   function readShellOpts() {
     const body = document.body;
+    const own = body.getAttribute('data-shell-nav') || '';
+    const file = window.location.pathname.split('/').pop();
+    let nav = own;
+    if (own) writeNavStore(own);
+    else if (SHARED_NAV_PAGES.includes(file)) writeNavStore('');
+    else if (NAV_SETS[readNavStore()]) nav = readNavStore();
     return {
       base: body.getAttribute('data-shell-base') || '',
       page: body.getAttribute('data-shell-page') || '',
+      nav,
+      navHome: Boolean(own),
     };
   }
 
@@ -319,6 +362,12 @@
     const opts = readShellOpts();
     mountNav(document.getElementById('site-nav'), opts);
     mountFooter(document.getElementById('site-footer'), opts);
+    // During a professor visit, "back to all projects" returns to play.html.
+    if (opts.nav === 'professor' && !opts.navHome) {
+      document.querySelectorAll('a[href$="playground.html"]').forEach((a) => {
+        a.setAttribute('href', `${opts.base}play.html#play`);
+      });
+    }
     bootCaseStudyNavContrast();
     bootCaseStudyProgress();
     bootNavScrim();

@@ -12,7 +12,7 @@
 (function (global) {
   const NAV_ITEMS = [
     { id: 'work', label: 'Work', href: (b) => `${b}index.html#work` },
-    { id: 'play', label: 'Play', href: (b) => `${b}play.html` },
+    { id: 'play', label: 'Play', href: (b) => `${b}playground.html` },
     { id: 'about', label: 'About', href: (b) => `${b}about.html` },
     { id: 'resume', label: 'Resume', href: (b) => `${b}resume.html` },
   ];
